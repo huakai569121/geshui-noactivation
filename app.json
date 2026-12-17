@@ -1,0 +1,36 @@
+{
+  "expo": {
+    "name": "个人所得税",
+    "slug": "geshui-noactivation",
+    "version": "2.1.8",
+    "orientation": "portrait",
+    "icon": "./assets/images/icon.png",
+    "scheme": "geshui",
+    "userInterfaceStyle": "automatic",
+    "newArchEnabled": true,
+    "splash": {
+      "image": "./assets/images/splash-icon.png",
+      "resizeMode": "contain",
+      "backgroundColor": "#ffffff"
+    },
+    "android": {
+      "package": "com.geshui.app531707",
+      "versionCode": 43,
+      "adaptiveIcon": {
+        "backgroundColor": "#ffffff",
+        "foregroundImage": "./assets/images/icon.png"
+      },
+      "edgeToEdgeEnabled": true
+    },
+    "web": {
+      "bundler": "metro",
+      "output": "static"
+    },
+    "plugins": [
+      "expo-router"
+    ],
+    "experiments": {
+      "typedRoutes": true
+    }
+  }
+}
