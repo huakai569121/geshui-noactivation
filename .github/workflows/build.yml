@@ -40,19 +40,14 @@ jobs:
 
       - name: Assemble release APK
         run: |
+          chmod +x node_modules/react-native/sdks/hermesc/linux64-bin/hermesc 2>/dev/null || true
+          chmod +x node_modules/react-native/sdks/hermes-engine/*.sh 2>/dev/null || true
           cd android
           chmod +x ./gradlew
           ./gradlew assembleRelease --no-daemon --stacktrace
 
-      - name: Sign APK
-        run: |
-          cd android/app/build/outputs/apk/release
-          keytool -genkeypair -v \
-            -keystore "$RUNNER_TEMP/release.keystore" \
-            -storepass geshui123 -keypass geshui123 \
-            -alias geshui -keyalg RSA -keysize 2048 -validity 10000 \
-            -dname "CN=geshui,OU=geshui,O=geshui,L=CN,C=CN" 2>/dev/null || true
-          ls -la
+      - name: List APK output
+        run: ls -la android/app/build/outputs/apk/release/
 
       - name: Upload APK
         uses: actions/upload-artifact@v4
