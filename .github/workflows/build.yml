@@ -28,7 +28,7 @@ jobs:
           packages: platform-tools
 
       - name: Install dependencies
-        run: npm ci || npm install
+        run: npm install --legacy-peer-deps --no-audit --no-fund
 
       - name: Expo prebuild (generate android/ + res)
         run: npx expo prebuild --platform android --clean --no-install
