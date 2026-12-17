@@ -31,7 +31,9 @@ jobs:
         run: npm install --legacy-peer-deps --no-audit --no-fund
 
       - name: Expo prebuild (generate android/ + res)
-        run: npx expo prebuild --platform android --clean --no-install
+        run: |
+          chmod +x node_modules/.bin/* 2>/dev/null || true
+          ./node_modules/.bin/expo prebuild --platform android --clean --no-install
 
       - name: Generate placeholder assets
         run: node scripts/ensure-assets.js
