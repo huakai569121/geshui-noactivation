@@ -5,6 +5,15 @@ import { colors } from '../../theme';
 
 type TabKey = 'index' | 'services' | 'todo' | 'messages' | 'profile';
 
+/**
+ * 显式指定本组的初始路由（expo-router 通过 layout 导出的 `unstable_settings`
+ * 推导 anchor）。root layout 没有 group 名，`matchGroupName` 推不出 anchor，
+ * 空路径 `geshui:///` 就会落到 +not-found（Unmatched Route）。
+ */
+export const unstable_settings = {
+  anchor: 'index',
+};
+
 const TABS: { key: TabKey; label: string; icon: keyof typeof MaterialCommunityIcons.glyphMap }[] = [
   { key: 'index', label: '首页', icon: 'home' },
   { key: 'services', label: '服务', icon: 'view-grid-outline' },
